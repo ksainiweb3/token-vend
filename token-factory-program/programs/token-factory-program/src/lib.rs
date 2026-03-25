@@ -3,7 +3,7 @@ use {
     anchor_spl::{
        
         associated_token::AssociatedToken, metadata::{CreateMetadataAccountsV3, Metadata, create_metadata_accounts_v3, mpl_token_metadata::types::DataV2}, 
-        token::{self, mint_to, Mint, Token, TokenAccount, MintTo, SetAuthority, Burn, burn},
+        token::{ mint_to, Mint, Token, TokenAccount, MintTo, Burn, burn},
     }
 };
 
@@ -47,6 +47,8 @@ pub mod token_factory {
             msg!("Token Created {}", ctx.accounts.token_mint.key());
         Ok(())
     }
+
+    
     pub fn mint_token(ctx:Context<MintOrBurn>, amount:u64)->Result<()>{
         let token_mint_key = ctx.accounts.token_mint.key();
         let signer_seeds:&[&[&[u8]]]  =  &[&[
